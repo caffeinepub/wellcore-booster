@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* WellCore Brand Palette — Deep Forest Green + Clean White + Charcoal */
+    --background: 1 0 0;
+    --foreground: 0.15 0.015 250;
+
+    --card: 0.99 0 0;
+    --card-foreground: 0.15 0.015 250;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.015 250;
+
+    /* Primary = Deep Forest Green */
+    --primary: 0.33 0.13 145;
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary = Warm off-white/cream */
+    --secondary: 0.975 0.006 80;
+    --secondary-foreground: 0.15 0.015 250;
+
+    --muted: 0.965 0.006 100;
+    --muted-foreground: 0.48 0.012 250;
+
+    /* Accent = Bright green highlight */
+    --accent: 0.42 0.14 145;
+    --accent-foreground: 0.99 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.91 0.006 100;
+    --input: 0.93 0.006 100;
+    --ring: 0.33 0.13 145;
+
+    --chart-1: 0.33 0.13 145;
+    --chart-2: 0.42 0.14 145;
+    --chart-3: 0.52 0.1 145;
+    --chart-4: 0.62 0.08 145;
+    --chart-5: 0.72 0.06 145;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.15 0.015 250;
+    --sidebar-primary: 0.33 0.13 145;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.975 0.006 80;
+    --sidebar-accent-foreground: 0.15 0.015 250;
+    --sidebar-border: 0.91 0.006 100;
+    --sidebar-ring: 0.33 0.13 145;
+
+    /* Brand-specific custom tokens */
+    --brand-green: 0.33 0.13 145;
+    --brand-green-light: 0.50 0.11 145;
+    --brand-green-dark: 0.24 0.11 145;
+    --brand-charcoal: 0.15 0.015 250;
+    --brand-dark-section: 0.17 0.035 155;
+    --brand-cream: 0.975 0.006 80;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Sora", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* FIX 1: Typography system — distinct heading weights and tracking */
+  h1 {
+    font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.97;
+  }
+
+  h2 {
+    font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  h3 {
+    font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  h4, h5, h6 {
+    font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* Stronger body copy contrast */
+  p {
+    color: oklch(var(--muted-foreground));
+  }
+}
+
+@layer utilities {
+  .text-brand-green {
+    color: oklch(var(--brand-green));
+  }
+  .bg-brand-green {
+    background-color: oklch(var(--brand-green));
+  }
+  .bg-brand-green-dark {
+    background-color: oklch(var(--brand-green-dark));
+  }
+  .bg-brand-dark-section {
+    background-color: oklch(var(--brand-dark-section));
+  }
+  .border-brand-green {
+    border-color: oklch(var(--brand-green));
+  }
+  .text-brand-green-light {
+    color: oklch(var(--brand-green-light));
+  }
+  .bg-brand-green-light {
+    background-color: oklch(var(--brand-green-light));
+  }
+
+  /* FIX 1: Premium stat display numbers */
+  .stat-number {
+    font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* FIX 1: Eyebrow label — more distinct style */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: oklch(var(--brand-green));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-14px) rotate(0.5deg); }
+    66% { transform: translateY(-8px) rotate(-0.5deg); }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  /* FIX 3: hero grain texture overlay */
+  .hero-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.028;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+}
