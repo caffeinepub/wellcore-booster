@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import BenefitsSection from "./components/BenefitsSection";
 import FaqSection from "./components/FaqSection";
+import FlavorSection from "./components/FlavorSection";
 import Footer from "./components/Footer";
 import HeroSection from "./components/HeroSection";
 import HowItWorksSection from "./components/HowItWorksSection";
@@ -21,6 +22,7 @@ export default function App() {
         <ProblemSection />
         <BenefitsSection />
         <HowItWorksSection />
+        <FlavorSection />
         <LifestyleSection />
         <PricingSection />
         <SocialProofSection />

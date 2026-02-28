@@ -1,46 +1,35 @@
 # WellCore Booster
 
 ## Current State
-New project. No existing code or structure.
+The site has 9 sections: Hero, Problem, Benefits, How It Works, Lifestyle, Pricing, Social Proof, Subscription, Footer. The Navbar uses a text-based logo. The Hero displays a single product sachet image. There is no flavor differentiation anywhere on the site.
 
 ## Requested Changes (Diff)
 
 ### Add
-- Full D2C landing website for WellCore's "Booster" performance shot product
-- 9 page sections: Hero, Problem, Benefits, How It Works, Lifestyle, Pricing, Social Proof, Subscription, Footer
-- Pricing data stored in backend (single sachet ₹57, pack of 5, pack of 10 with 10% discount)
-- Testimonials and social proof data served from backend
-- FAQs data served from backend
-- Subscription interest capture (email collection) via backend
-- Mobile-responsive, conversion-focused layout
+- Brand logo image in Navbar (replacing text-only wordmark)
+- Flavor selector / product lines section showcasing all 4 flavors: Mulberry, Lime, Tender Coconut, Mango
+- Flavor-specific sachet images for each of the 4 flavors
+- Flavor switcher in Hero section allowing user to preview each flavor's sachet image
 
 ### Modify
-N/A
+- Navbar: Replace text "WellCore" wordmark with the generated logo image
+- Hero section: Add interactive flavor selector pills (Mulberry, Lime, Tender Coconut, Mango) that swap the displayed sachet image and update accent color subtly
+- Pricing section: Add a flavor selection step before/alongside the pricing cards (user picks their flavor, then selects quantity)
 
 ### Remove
-N/A
+- Nothing removed
 
 ## Implementation Plan
-
-### Backend
-- `getProducts()` -- returns pricing tiers (single, pack5, pack10 with discount info)
-- `getTestimonials()` -- returns testimonials and influencer quotes
-- `getFaqs()` -- returns FAQ entries
-- `subscribeEmail(email: Text)` -- saves subscriber email, returns success/error
-- `getSubscribers()` -- admin retrieval of subscribers
-
-### Frontend Sections
-1. **Hero** -- Full-viewport, headline "Performance Without Preparation.", subheadline, two CTAs (Shop Now / Explore Booster), product sachet image
-2. **Problem** -- Headline about energy crashes, three problem cards (long workdays, high-intensity schedules, steady performance need)
-3. **Benefits** -- 3-column grid with icons: Sustained Power, Steady Performance, Instant Boost + supporting copy
-4. **How It Works** -- 4-step visual flow: Pocket-sized sachet, Instant mix, No prep, Consume anytime
-5. **Lifestyle** -- Three persona cards (Corporate professional, Student, Health-conscious individual) with tagline "Built for performance in motion."
-6. **Pricing** -- Three pricing cards from backend data, CTAs: Start Your Routine + Subscribe & Save
-7. **Social Proof** -- Testimonials from backend, influencer quotes, performance challenge callout
-8. **Subscription** -- Email capture form wired to `subscribeEmail`, highlights convenience and savings
-9. **Footer** -- About WellCore, Contact, FAQs accordion, Privacy Policy
-
-### Data / Logic
-- All content data (testimonials, FAQs, pricing) served from Motoko backend
-- Email subscription stored in backend stable storage
-- No payment processing in this version (CTAs are intent buttons)
+1. Update Navbar.tsx to use the generated logo image `/assets/generated/wellcore-logo-transparent.dim_400x120.png` in place of the text wordmark
+2. Update HeroSection.tsx:
+   - Add flavor data array with name, image path, and accent color for each flavor
+   - Add useState for selected flavor (default: Mulberry)
+   - Render flavor pill selectors below the subheadline
+   - Swap the sachet image src based on selected flavor
+3. Create a new FlavorSection.tsx component:
+   - Section titled "Choose Your Flavour" 
+   - 4 flavor cards in a grid, each showing the sachet image, flavor name, flavor description/notes
+   - Flavor color accents: Mulberry (purple), Lime (green), Tender Coconut (cream/brown), Mango (orange)
+   - Add CTA to pricing section
+4. Insert FlavorSection into App.tsx between Benefits and Pricing (or after How It Works)
+5. Add flavor color data and images mapping in a shared constants file

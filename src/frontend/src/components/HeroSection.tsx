@@ -1,10 +1,48 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const FLAVORS = [
+  {
+    name: "Mulberry",
+    image: "/assets/generated/booster-mulberry.dim_400x600.png",
+    accent: "oklch(0.38 0.18 320)",
+    glow: "oklch(0.38 0.18 320 / 0.25)",
+  },
+  {
+    name: "Lime",
+    image: "/assets/generated/booster-lime.dim_400x600.png",
+    accent: "oklch(0.55 0.18 135)",
+    glow: "oklch(0.55 0.18 135 / 0.25)",
+  },
+  {
+    name: "Tender Coconut",
+    image: "/assets/generated/booster-tender-coconut.dim_400x600.png",
+    accent: "oklch(0.60 0.08 80)",
+    glow: "oklch(0.60 0.08 80 / 0.25)",
+  },
+  {
+    name: "Mango",
+    image: "/assets/generated/booster-mango.dim_400x600.png",
+    accent: "oklch(0.68 0.18 60)",
+    glow: "oklch(0.68 0.18 60 / 0.25)",
+  },
+];
 
 export default function HeroSection() {
   const textRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+  const [activeFlavor, setActiveFlavor] = useState(0);
+  const [imageVisible, setImageVisible] = useState(true);
+
+  const handleFlavorChange = (index: number) => {
+    if (index === activeFlavor) return;
+    setImageVisible(false);
+    setTimeout(() => {
+      setActiveFlavor(index);
+      setImageVisible(true);
+    }, 200);
+  };
 
   useEffect(() => {
     const text = textRef.current;
@@ -83,12 +121,42 @@ export default function HeroSection() {
 
             {/* FIX 1: Subhead — larger, better contrast, not muted-foreground */}
             <p
-              className="text-lg sm:text-xl leading-[1.65] mb-10 max-w-[440px]"
+              className="text-lg sm:text-xl leading-[1.65] mb-6 max-w-[440px]"
               style={{ color: "oklch(0.38 0.015 250)" }}
             >
               An extract-based sip-and-go shot engineered for demanding hours.
               No shaker. No prep. Just performance.
             </p>
+
+            {/* Flavor selector pills */}
+            <fieldset className="flex flex-wrap gap-2 mb-8 border-none p-0 m-0">
+              <legend className="sr-only">Select flavour</legend>
+              {FLAVORS.map((flavor, i) => (
+                <button
+                  key={flavor.name}
+                  type="button"
+                  onClick={() => handleFlavorChange(i)}
+                  aria-pressed={activeFlavor === i}
+                  className="relative px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer border"
+                  style={
+                    activeFlavor === i
+                      ? {
+                          backgroundColor: flavor.accent,
+                          borderColor: flavor.accent,
+                          color: "oklch(1 0 0)",
+                          boxShadow: `0 4px 14px ${flavor.glow}`,
+                        }
+                      : {
+                          backgroundColor: "transparent",
+                          borderColor: "oklch(0.75 0.015 250)",
+                          color: "oklch(0.38 0.015 250)",
+                        }
+                  }
+                >
+                  {flavor.name}
+                </button>
+              ))}
+            </fieldset>
 
             <div className="flex flex-col sm:flex-row gap-3.5">
               <Button
@@ -146,14 +214,14 @@ export default function HeroSection() {
             ref={imageRef}
             className="order-1 lg:order-2 flex justify-center items-center relative min-h-[360px]"
           >
-            {/* FIX 3: Stronger glow — visible and atmospheric */}
+            {/* Dynamic glow behind sachet */}
             <div
               className="absolute inset-0 flex items-center justify-center pointer-events-none"
               aria-hidden
             >
               <div
-                className="w-80 h-80 rounded-full blur-[80px]"
-                style={{ backgroundColor: "oklch(0.33 0.13 145 / 0.25)" }}
+                className="w-80 h-80 rounded-full blur-[80px] transition-colors duration-500"
+                style={{ backgroundColor: FLAVORS[activeFlavor].glow }}
               />
             </div>
             <div
@@ -162,12 +230,12 @@ export default function HeroSection() {
               style={{ transform: "translate(20%, -15%)" }}
             >
               <div
-                className="w-48 h-48 rounded-full blur-[60px]"
-                style={{ backgroundColor: "oklch(0.52 0.1 145 / 0.12)" }}
+                className="w-48 h-48 rounded-full blur-[60px] transition-colors duration-500"
+                style={{ backgroundColor: `${FLAVORS[activeFlavor].accent}1a` }}
               />
             </div>
 
-            {/* Product image — float animation */}
+            {/* Product image — float animation + fade on flavor change */}
             <div
               className="relative z-10"
               style={{
@@ -176,10 +244,11 @@ export default function HeroSection() {
               }}
             >
               <img
-                src="/assets/generated/booster-sachet.dim_600x800.png"
-                alt="WellCore Booster performance shot sachet"
-                className="w-60 sm:w-72 lg:w-[22rem] h-auto object-contain"
+                src={FLAVORS[activeFlavor].image}
+                alt={`WellCore Booster ${FLAVORS[activeFlavor].name} performance shot sachet`}
+                className="w-60 sm:w-72 lg:w-[22rem] h-auto object-contain transition-opacity duration-200"
                 style={{
+                  opacity: imageVisible ? 1 : 0,
                   filter:
                     "drop-shadow(0 32px 48px oklch(0.15 0.015 250 / 0.22))",
                 }}

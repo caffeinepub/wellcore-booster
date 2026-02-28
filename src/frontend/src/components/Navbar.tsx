@@ -1,10 +1,10 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const navLinks = [
   { label: "Benefits", href: "#benefits" },
+  { label: "Flavours", href: "#flavours" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
   { label: "Reviews", href: "#reviews" },
@@ -40,20 +40,16 @@ export default function Navbar() {
         {/* Logo */}
         <button
           type="button"
-          className="flex items-center gap-2.5 bg-transparent border-none cursor-pointer"
+          className="flex items-center bg-transparent border-none cursor-pointer"
           onClick={() => {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <span className="text-xl font-bold tracking-tight text-foreground">
-            Well<span className="text-brand-green">Core</span>
-          </span>
-          <Badge
-            variant="secondary"
-            className="text-xs font-semibold bg-brand-green/10 text-brand-green border-brand-green/20 px-2 py-0.5"
-          >
-            Booster
-          </Badge>
+          <img
+            src="/assets/generated/wellcore-logo-transparent.dim_400x120.png"
+            alt="WellCore"
+            className="h-8 w-auto object-contain"
+          />
         </button>
 
         {/* Desktop nav */}
